@@ -714,8 +714,8 @@ uint32_t nilefs_convert_rtc_datetime_to_fat(ws_cart_rtc_datetime_t *datetime) {
 	if (year <= 99) stamp |= ((uint32_t)(year + 20) << 25);
 	if (month <= 12) stamp |= ((uint32_t)month << 21);
 	if (day <= 31) stamp |= ((uint32_t)day << 16);
-	if (hour <= 23) stamp |= (month << 11);
-	if (minute <= 59) stamp |= (month << 5);
+	if (hour <= 23) stamp |= ((uint16_t)hour << 11);
+	if (minute <= 59) stamp |= (minute << 5);
 	if (second <= 59) stamp |= (second >> 1);
 	return stamp;
 }
